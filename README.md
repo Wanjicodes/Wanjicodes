@@ -1,68 +1,55 @@
-## Hi there, I'm Wanjiru Ndung'u (Wanji) 
+## Wanjiru Ndung'u (Wanji)
 
-I'm a Data Engineer. I build the systems that sit underneath enterprise analytics pipelines, metric layers, and the infrastructure that turns messy source data into something teams can actually trust.
-Most of what I do is unglamorous: cleaning up fragmented data, making sure definitions are consistent across systems, and building transformations that don't break when something upstream changes. The goal is always the same, analysis that holds up under scrutiny.
+I build forecasts and measurement that commercial leaders use to decide, and I build the data systems underneath them myself.
 
-The repositories here reflect the kinds of problems I want to keep working on at a senior level: production-grade pipelines, data quality and contract frameworks, governed metric layers, forecasting workflows, and analytics infrastructure built for real business use rather than demo purposes.
+I have worked in data for eleven years: market research at Ipsos, market-entry and pricing analytics in Ethiopia, and since 2023 forecasting and measurement for multi-market brands from Dubai.
 
-### What I work on
+### The questions I work on
 
-I work across the full data layer from ingestion to the API endpoints that serve trusted metrics to downstream consumers.
+- **How much will we sell, and how sure are we?** Market sizing, annual and launch forecasts, simulation.
+- **What should we charge?** Choice-based conjoint, pricing and bundling.
+- **Did it work?** Channel measurement, churn and retention models, conversion analysis.
 
-In practice that means designing modular pipeline architectures with clear separation between ingestion, validation, transformation, and serving. Building data contract systems that catch source-level issues before they reach reporting. Designing metric layers where every KPI has an owner, a versioned definition, and tests. Working on reconciliation across systems that don't agree with each other. Forecasting and decision-support workflows where the engineering matters as much as the model. Experimentation infrastructure assignment, metric collection, statistical evaluation. And data products built for businesses operating across multiple markets, multiple source systems, and multiple definitions of the same thing.
+I prefer models that can be questioned: explainable methods, honest intervals, and a plain account of what the numbers support.
 
-## Stack
+### Projects
 
-**Core:** Python, SQL & dbt are daily working tools.
+| Repository | The question | What it shows |
+|---|---|---|
+| [aviation-route-monte-carlo](https://github.com/Wanjicodes/aviation-route-monte-carlo) | Will this route make money, and how sure are we? | A Monte Carlo profit-and-loss model for Dubai to Mumbai: five correlated risks, six stress scenarios, and a Prophet load-factor forecast validated on rolling history. The limits are written down, including an 80% interval that covers about 72% of actuals. Built from public sources. |
+| [tessera-data-platform](https://github.com/Wanjicodes/tessera-data-platform) | Can the numbers under the model be trusted? | A reference data platform for sources that disagree: YAML data contracts, a dbt metric layer where each metric has an owner and a version, a FastAPI metric registry, tests and CI. |
 
-**Pipelines & orchestration:** Prefect, Airflow patterns, custom Python connectors with abstract base interfaces. I lean toward Prefect for new work because it stays out of the way.
+Next: a causal inference case study.
 
-**Warehousing & transform:** DuckDB locally for fast iteration, with dbt projects structured staging → intermediate → marts. Comfortable working against Snowflake, BigQuery, or Postgres, the dbt project is the same shape regardless of where it runs.
+### How I work
 
-**Cloud & platforms:** Currently extending into Azure (Fabric, Data Factory) and Salesforce Data Cloud CDP certifications in progress.
+- **Source logic first.** What each system holds, where it disagrees with the others, and what the canonical model has to look like.
+- **One definition per metric.** Versioned, owned and tested, not buried in someone's spreadsheet.
+- **Limits stated.** Every forecast ships with its interval and with what it cannot tell you.
+- **Decisions written down.** Architecture Decision Records as the work happens, not after. Future-me always needs the context.
 
-**Validation & quality:** Great Expectations, custom YAML-based data contracts, Pandera for schema validation, structured failure routing rather than silent corruption.
+### Problems I find interesting
 
-**Serving & observability:** FastAPI for data-as-a-product endpoints, structured logging, column-level lineage tracking, schema registries that flag upstream drift. Less interested in dashboards as outputs, more interested in APIs and trusted data layers.
-
-**Statistical & ML:** statsmodels, scikit-learn for forecasting and experimentation. Some earlier work in R kept for statistical scripting where it still earns its place.
-
-**Workflow:** Git, GitHub, Docker, GitHub Actions for CI, structured repositories, documentation-first delivery, Architecture Decision Records.
-
-## Problems I find interesting
-
-I'm drawn to environments where the data is a mess, specifically:
-
-- Source systems that don't agree with each other, no canonical model in between
+- Source systems that don't agree with each other, with no canonical model in between
 - KPIs that mean three different things depending on who you ask, and nobody owns the definition
 - Manual processes that have quietly become load-bearing infrastructure
 - Reports nobody trusts but everyone still uses
-- A business that has outgrown its data infrastructure but hasn't admitted it yet
-- multi-market or multi-entity ops where the same metric needs to mean the same thing across 12 different contexts
+- Multi-market operations where the same metric has to mean the same thing in 12 different contexts
 
-These are the conditions where good engineering actually matters & where most data work is still being conducted manually because no one has structured the underlying issue properly.
+### Stack
 
-## How I approach them
+**Modelling:** Python (pandas, NumPy, SciPy, Prophet), SQL.
 
-I try to do the same things in the same order. Get the source logic clear before anything else. i get the source logic clear before anything else, what each system actually contains, where it disagrees with the others, and what the canonical model needs to look like. Define the metrics and assumptions explicitly so they're not buried in someone's spreadsheet versioned, owned, tested. Build transformations that can be tested and reused, with staging and mart layers separated cleanly. Design validation as configuration rather than code, so business rules stay readable. Keep the data layer separate from how it gets presented APIs and metric stores, not coupled dashboards. And make sure what finally comes out is technically sound and actually useful for the people making decisions, not just visually impressive.
+**Data layer:** dbt, DuckDB, Prefect, FastAPI, Great Expectations, YAML data contracts.
 
-Documentation gets written as the work happens, not after. ADRs for design decisions. Case studies for the harder problems. Future-me always needs the context.
+**Cloud:** Azure (Synapse, Fabric). The route project adds a production design on Data Factory, Databricks (PySpark, Delta, MLflow) and Synapse.
 
-## Themes you'll see across my repositories
+**Workflow:** Git, Docker, GitHub Actions, Architecture Decision Records.
 
-Reliable transformation logic with clear lineage. Enterprise-style data modelling + staging, intermediate, marts, with metric layers on top. Governed metric stores with ownership, versioning, and tests. Data quality and observability built into the pipeline, not bolted on after. Forecasting and scenario work where the engineering is part of the deliverable. Experimentation frameworks with proper statistical foundations. Analytics that ends in a decision or an action, not just a chart.
+### A note on the work
 
-Everything is built with production patterns even when the project is small, structured logging, retry logic, dependency separation, configuration over hardcoding, tests that actually run in CI.
-
-## What I'm building toward
-
-Stronger public proof in the areas I want to work in next: senior data engineering, analytics engineering, applied data science, forecasting, experimentation, governance-minded data platforms, and the data infrastructure roles in industries where the data environment is genuinely hard such as in aviation, energy, healthcare, fintech, multi-market commercial operations.
-
-## A note on the work
-
-Client work isn't published directly. The repositories here use recreated logic, synthetic data, or simplified versions of the kinds of problems I've worked on in production envirionments, multi-market enterprise CRM systems, fragmented source data, conflicting metric definitions, and the engineering patterns that make those environments tractable.
+Client work isn't published. The repositories here use public data, synthetic data, or simplified versions of problems I have worked on in production.
 
 ---
 
 [LinkedIn](https://www.linkedin.com/in/junewanjirundungu/)
-
